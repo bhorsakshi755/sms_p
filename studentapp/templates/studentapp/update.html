@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insert Page</title>
+    <style>
+      body {
+            background-color: #e6f2ff; /* हलका निळा background */
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #0056b3;
+            margin-bottom: 30px;
+        }
+
+        form {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+         input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        a { 
+            display: inline-block;
+            margin-top: 20px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    </style>
+</head>
+<body>
+    <h1> Update Student Data </h1> <br><br>
+
+    <form action="/update-student/{{data.roll}}/"method="POST"> {%csrf_token%}
+        <label> Roll : </label>
+        <input type="number" name="rn" value="{{data.roll}}" required>
+        <label> Name : </label>
+        <input type="text" name="nm" value="{{data.name}}" required>
+        <label> Marks : </label>
+        <input type="number" name="mk" value="{{data.Marks}}" required>
+        <button type="submit"> Update </button>
+    </form>
+    <hr>
+    <a href="/insert-student/"> add_student </a> <br><br>
+    <a href="/display-all/">Display all Student </a> <br><br>
+    
+    
+</body>
+</html>
